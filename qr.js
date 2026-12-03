@@ -60,7 +60,11 @@ function parseAmount(raw) {
   return null;
 }
 
-function buildQrPayload({ amount = null, memo = config.BANK_INFO.defaultMemo } = {}) {
+function buildQrPayload({
+  amount = null,
+  memo = config.BANK_INFO.defaultMemo,
+  isTicket = false,
+} = {}) {
   const cleanMemo =
     String(memo || config.BANK_INFO.defaultMemo).trim() ||
     config.BANK_INFO.defaultMemo;
@@ -74,42 +78,51 @@ function buildQrPayload({ amount = null, memo = config.BANK_INFO.defaultMemo } =
     : "Tuỳ chọn theo đơn hàng";
 
   const embed = new EmbedBuilder()
+    .setAuthor({
+      name: "SHARK STORE • THANH TOÁN VIETQR 24/7",
+      iconURL: branding.logo,
+    })
     .setTitle(
       "<a:294064purplepaw:1515288184223825942> THÔNG TIN CHUYỂN KHOẢN",
     )
-    .setColor("#008cff")
+    .setColor("#0099ff")
     .setThumbnail(branding.logo)
     .setDescription(
-      `
-<a:39411brownbow:1515288160727339028> **Ngân Hàng**
-\`\`\`
-${config.BANK_INFO.bankName}
-\`\`\`
-
-<:3339shinystar2:1512142205094068367> **Số Tài Khoản**
-\`\`\`
-${config.BANK_INFO.accountNo}
-\`\`\`
-
-<:1661shinystar6:1512141829758386226> **Chủ Tài Khoản**
-\`\`\`
-${config.BANK_INFO.accountName}
-\`\`\`
-
-<:3629shinystar4:1512142399932076223> **Nội Dung Chuyển Khoản**
-\`\`\`
-${cleanMemo}
-\`\`\`
-
-<a:4563paymentnitro:1407393939522322645> **Số Tiền**
-\`\`\`
-${formattedAmount}
-\`\`\`
-`,
+      isTicket
+        ? "> Vui lòng quét mã **VietQR** bên dưới và gửi ảnh **bill chuyển khoản** vào ticket sau khi thanh toán thành công."
+        : "> Quét mã **VietQR** bên dưới trên app ngân hàng để tự động điền số tiền & nội dung.",
+    )
+    .addFields(
+      {
+        name: "<a:39411brownbow:1515288160727339028> Ngân Hàng",
+        value: `\`${config.BANK_INFO.bankName}\``,
+        inline: true,
+      },
+      {
+        name: "<:3339shinystar2:1512142205094068367> Số Tài Khoản",
+        value: `\`${config.BANK_INFO.accountNo}\``,
+        inline: true,
+      },
+      {
+        name: "<:1661shinystar6:1512141829758386226> Chủ Tài Khoản",
+        value: `\`${config.BANK_INFO.accountName}\``,
+        inline: true,
+      },
+      {
+        name: "<a:4563paymentnitro:1407393939522322645> Số Tiền",
+        value: `\`${formattedAmount}\``,
+        inline: true,
+      },
+      {
+        name: "<:3629shinystar4:1512142399932076223> Nội Dung CK",
+        value: `\`${cleanMemo}\``,
+        inline: true,
+      },
     )
     .setImage(qrImageUrl)
     .setFooter({
-      text: " Quét mã VietQR trên app ngân hàng để tự động điền tiền & nội dung",
+      text: "Shark Store • Quét mã VietQR để tự động điền tiền & nội dung",
+      iconURL: branding.logo,
     })
     .setTimestamp();
 
@@ -139,6 +152,7 @@ module.exports = {
     ),
 
   parseAmount,
+  buildQrPayload,
 
   async execute(interaction) {
     const amount = interaction.options?.getInteger("sotien") || null;

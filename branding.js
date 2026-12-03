@@ -1,7 +1,6 @@
 // Quản lý ảnh thương hiệu cho mọi embed.
-// Ưu tiên file đặt trong thư mục assets/ (logo.png, banner.png, legit.gif) —
-// bot tự upload kèm từng tin nhắn nên link KHÔNG bao giờ hết hạn như link CDN.
-// Nếu chưa có file, dùng lại URL trong config.IMAGES.
+// Tự dò file đặt trong thư mục assets/ (kể cả logo.gif, endd.png, standard (3).gif)
+// và chuẩn hóa tên file đính kèm (attachment://...) để không dính khoảng trắng hay hết hạn CDN.
 const fs = require("fs");
 const path = require("path");
 const { AttachmentBuilder } = require("discord.js");
@@ -10,22 +9,51 @@ const config = require("./config.js");
 const ASSETS_DIR = path.join(__dirname, "assets");
 
 const IMAGES = {
-  logo: { file: "logo.png", fallback: config.IMAGES.logo },
-  banner: { file: "banner.png", fallback: config.IMAGES.banner },
-  legit: { file: "legit.gif", fallback: config.IMAGES.legitGif },
+  logo: {
+    candidates: ["logo.gif", "logo.png", "logo.webp"],
+    attachmentPrefix: "logo",
+    fallback: config.IMAGES.logo,
+  },
+  banner: {
+    candidates: ["banner.gif", "banner.png", "endd.png", "banner.webp"],
+    attachmentPrefix: "banner",
+    fallback: config.IMAGES.banner,
+  },
+  legit: {
+    candidates: ["legit.gif", "standard (3).gif", "legit.png"],
+    attachmentPrefix: "legit",
+    fallback: config.IMAGES.legitGif,
+  },
 };
 
+function findAsset(key) {
+  const entry = IMAGES[key];
+  if (!entry) return null;
+  for (const candidate of entry.candidates) {
+    const filePath = path.join(ASSETS_DIR, candidate);
+    if (fs.existsSync(filePath)) {
+      const ext = path.extname(candidate) || ".png";
+      return {
+        filePath,
+        attachmentName: `${entry.attachmentPrefix}${ext}`,
+      };
+    }
+  }
+  return null;
+}
+
 function resolveRef(key) {
-  const { file, fallback } = IMAGES[key];
-  if (fs.existsSync(path.join(ASSETS_DIR, file))) return `attachment://${file}`;
-  return fallback || null;
+  const found = findAsset(key);
+  if (found) return `attachment://${found.attachmentName}`;
+  return IMAGES[key]?.fallback || null;
 }
 
 function resolveFile(key) {
-  const { file } = IMAGES[key];
-  const filePath = path.join(ASSETS_DIR, file);
-  if (!fs.existsSync(filePath)) return null;
-  return new AttachmentBuilder(filePath, { name: file });
+  const found = findAsset(key);
+  if (!found) return null;
+  return new AttachmentBuilder(found.filePath, {
+    name: found.attachmentName,
+  });
 }
 
 module.exports = {
@@ -35,9 +63,9 @@ module.exports = {
   logoFile: () => resolveFile("logo"),
   bannerFile: () => resolveFile("banner"),
   legitFile: () => resolveFile("legit"),
-  // Gom các file đính kèm cần thiết cho một lần gửi tin nhắn.
+  // Gom các file đính kèm cần thiết cho một lần gửi tin nhắn (tự bỏ trùng).
   collectFiles: (...keys) =>
-    keys
+    [...new Set(keys)]
       .map((key) => resolveFile(key))
       .filter(Boolean),
 };

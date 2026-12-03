@@ -13,6 +13,9 @@ module.exports = {
   OWNER_ID: process.env.OWNER_ID || "1013433356832219157",
   STAFF_ROLE_ID: process.env.STAFF_ROLE_ID || "1206284744145375292",
   TICKET_CATEGORY_ID: process.env.TICKET_CATEGORY_ID || "1013848320478818335",
+  TICKET_CHANNEL_ID: process.env.TICKET_CHANNEL_ID || "1242745256819167273",
+  LEGIT_CHANNEL_ID: process.env.LEGIT_CHANNEL_ID || "1116884618218586142",
+  SHOP_URL: "https://sharkstore.id.vn",
 
   // Ảnh thương hiệu dùng chung cho mọi embed.
   // Cách sửa nhanh nhất: upload ảnh vào 1 kênh Discord (kênh riêng), chuột phải

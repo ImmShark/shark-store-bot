@@ -39,19 +39,19 @@ async function run() {
 
   await qr.executeMessage(fakeMessage, ["300k"]);
   let embed = replies.at(-1).embeds[0].toJSON();
-  assert.match(embed.description, /300\.000 VNĐ/);
+  assert.ok(embed.fields.some((f) => /300\.000 VNĐ/.test(f.value)));
   assert.match(embed.image.url, /amount=300000/);
   assert.match(embed.image.url, /des=SHARKSTORE/);
 
   await qr.executeMessage(fakeMessage, ["1.5tr", "mua", "nitro"]);
   embed = replies.at(-1).embeds[0].toJSON();
-  assert.match(embed.description, /1\.500\.000 VNĐ/);
+  assert.ok(embed.fields.some((f) => /1\.500\.000 VNĐ/.test(f.value)));
   assert.match(embed.image.url, /amount=1500000/);
   assert.match(embed.image.url, /des=mua\+nitro/);
 
   await qr.executeMessage(fakeMessage, []);
   embed = replies.at(-1).embeds[0].toJSON();
-  assert.match(embed.description, /Tuỳ chọn theo đơn hàng/);
+  assert.ok(embed.fields.some((f) => /Tuỳ chọn theo đơn hàng/.test(f.value)));
   assert.doesNotMatch(embed.image.url, /amount=/);
 
   await qr.executeMessage(fakeMessage, ["500"]);
@@ -71,7 +71,7 @@ async function run() {
     },
   });
   const slashEmbed = slashReply.embeds[0].toJSON();
-  assert.match(slashEmbed.description, /250\.000 VNĐ/);
+  assert.ok(slashEmbed.fields.some((f) => /250\.000 VNĐ/.test(f.value)));
   assert.match(slashEmbed.image.url, /amount=250000/);
   assert.match(slashEmbed.image.url, /des=DH01/);
 

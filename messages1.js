@@ -1,11 +1,9 @@
 const branding = require("./branding.js");
-
-const TICKET_ORDER_URL =
-  "https://discord.com/channels/1013847341649887232/1242745256819167273";
+const config = require("./config.js");
 
 const ORDER_FOOTER_FIELD = {
-  name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-  value: `> Bấm Vào Đây ${TICKET_ORDER_URL} Để Tạo Đơn.`,
+  name: "> 📌 Đặt Hàng & Hỗ Trợ Nhanh",
+  value: `> Chọn nút **Tạo Đơn Mua Hàng** bên dưới hoặc vào <#${config.TICKET_CHANNEL_ID}> • Web: ${config.SHOP_URL}`,
   inline: false,
 };
 
@@ -17,16 +15,20 @@ const item = (emoji, label, price) => ({
 
 module.exports = {
   mainPriceList: {
-    title: "Bảng Giá Shark St0re <:acherryblossombl:1116689608005124096>",
+    title: "<:acherryblossombl:1116689608005124096> BẢNG GIÁ DỊCH VỤ • SHARK STORE",
     description:
-      "1. Nhấn vào mục bên dưới, chọn mặt hàng bạn cần\n2. Bot Sẽ Hiển Thị Bảng Giá Sản Phẩm\n3. ⁠https://discord.com/channels/1013847341649887232/1242745256819167273 để mua hàng bạn cần\n4. Xem Legit Tại Đây: https://discord.com/channels/1013847341649887232/1116884618218586142",
-    color: 0x9b59b6,
+      `<a:kingscrown:1116681967505784862> **Hệ thống cung cấp tài khoản bản quyền & dịch vụ số uy tín**\n` +
+      `> ⚡ Giao hàng & kích hoạt nhanh • 🛡️ Bảo hành **1-đổi-1** trọn thời hạn gói\n\n` +
+      `**1.** Chọn danh mục sản phẩm ở menu bên dưới để xem bảng giá chi tiết\n` +
+      `**2.** Bấm nút **Tạo Đơn Mua Hàng** ngay bên dưới hoặc tại <#${config.TICKET_CHANNEL_ID}>\n` +
+      `**3.** Kiểm tra đơn uy tín tại <#${config.LEGIT_CHANNEL_ID}> • Đặt tự động tại [sharkstore.id.vn](${config.SHOP_URL})`,
+    color: 0x0099ff,
     imageUrl: branding.banner,
     footer: {
-      text: "© Software Development By Shark.",
+      text: "Shark Store • Digital Marketplace • Bảo hành 1-đổi-1 trọn gói",
       iconURL: branding.logo,
     },
-    selectMenuPlaceholder: "Nhấn Vào Đây Vào Chọn Sản Phẩm Bạn Cần Mua",
+    selectMenuPlaceholder: "👇 Nhấn vào đây để chọn danh mục sản phẩm",
   },
 
   priceCategories: [
@@ -37,10 +39,8 @@ module.exports = {
       emoji: "<a:4563paymentnitro:1407393939522322645>",
       embed: {
         title: "💎 Bảng Giá N1tr0 B00st 💎",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
-        thumbnailUrl:
-          "https://media.discordapp.net/attachments/1160008472893603871/1511358992079786034/standard_5.gif?ex=6a22cd3f&is=6a217bbf&hm=93bb4f81fba8fd34588b38992af63ff30c2e0e214af64fa4315013805f3a857f&=&width=320&height=320",
         fields: [
           item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 1 Tháng", "140.000 VNĐ"),
           item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 2 Tháng", "170.000 VNĐ"),
@@ -59,7 +59,7 @@ module.exports = {
       emoji: "<:53164nitrostyleopal:1407393950687297708>",
       embed: {
         title: "Bảng giá N1tr0 Trial",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n Trial (Lần Đầu) 4 Tháng", "130.000 VNĐ"),
@@ -74,7 +74,7 @@ module.exports = {
       emoji: "<:acherryblossombl:1116689608005124096>",
       embed: {
         title: "Bảng Giá Khung Dec0r & Hiệu Ứng",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:acherryblossombl:1116689608005124096>", "Liên Hệ Tư Vấn Mẫu Decor Ưng Ý", "Liên Hệ (Tạo Ticket gửi mẫu để báo giá)"),
@@ -89,7 +89,7 @@ module.exports = {
       emoji: "<:21366galaxystore:1512143059243241552>",
       embed: {
         title: "Bảng Giá B00st Server",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:21366galaxystore:1512143059243241552>", "14x Boost Server Lv3 1 Tháng", "260.000 VNĐ"),
@@ -106,7 +106,7 @@ module.exports = {
       emoji: "<:35773spotify:1407413986340765787>",
       embed: {
         title: "Bảng Giá Sp0tify Premium",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:35773spotify:1407413986340765787>", "Spotify Individual 1 Tháng (Chính Chủ)", "70.000 VNĐ"),
@@ -126,7 +126,7 @@ module.exports = {
       emoji: "<:6409youtubegif:1512142884894412870>",
       embed: {
         title: "Bảng Giá Y0uTube Premium",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 1 Tháng (Chính Chủ)", "40.000 VNĐ"),
@@ -145,7 +145,7 @@ module.exports = {
       emoji: "<a:Netflix:1395766615055794376>",
       embed: {
         title: "Bảng Giá Netflix Premium",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:9827netflixlogo:1512143036300132382>", "Netflix Private (1 Slot Riêng) 1 Tháng", "80.000 VNĐ"),
@@ -167,7 +167,7 @@ module.exports = {
       emoji: "<:44559newchatgptlogoround:1512143360696127770>",
       embed: {
         title: "Bảng Giá Chat GPT Plus",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:44559newchatgptlogoround:1512143360696127770>", "Chat GPT Plus 1 Tháng (Cấp Acc)", "140.000 VNĐ"),
@@ -183,7 +183,7 @@ module.exports = {
       emoji: "⚡",
       embed: {
         title: "⚡ Bảng Giá Super Grok",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("⚡", "Super Grok 1 Tháng (Cấp Acc)", "210.000 VNĐ"),
@@ -198,7 +198,7 @@ module.exports = {
       emoji: "<:3935googlechrome:1512142425920110602>",
       embed: {
         title: "Bảng Giá Gemini Pro / Google Drive 5TB",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:3935googlechrome:1512142425920110602>", "Gemini Pro / Drive 5TB 4 Tháng", "140.000 VNĐ"),
@@ -215,7 +215,7 @@ module.exports = {
       emoji: "<:70357adobe:1407393960938180688>",
       embed: {
         title: "Bảng Giá Adobe Creative Cloud Full App",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:70357adobe:1407393960938180688>", "Adobe Pro (Full App) 1 Tháng", "120.000 VNĐ"),
@@ -233,7 +233,7 @@ module.exports = {
       emoji: "<:69836capcut:1407393955762667733>",
       embed: {
         title: "Bảng Giá Capcut Pro",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:69836capcut:1407393955762667733>", "CapCut Pro 1 Tháng (Cấp Acc)", "110.000 VNĐ"),
@@ -249,7 +249,7 @@ module.exports = {
       emoji: "<:41448canva:1407393947898216528>",
       embed: {
         title: "Bảng Giá Canva Pro",
-        color: 0x9b59b6,
+        color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
           item("<:41448canva:1407393947898216528>", "Canva Edu 12 Tháng (Chính Chủ)", "140.000 VNĐ"),
@@ -348,7 +348,7 @@ module.exports = {
           },
           {
             name: "> 📌 Đặt Làm Bot Ngay",
-            value: `> Bấm Vào Đây ${TICKET_ORDER_URL} Để Tạo Đơn.`,
+            value: `> Bấm nút **Đặt Mua Ngay** bên dưới hoặc vào <#${config.TICKET_CHANNEL_ID}> • Web: ${config.SHOP_URL}`,
             inline: false,
           },
         ],
@@ -375,24 +375,26 @@ module.exports = {
     ],
 
     embed: {
-      title: "𝙻𝚎𝚐𝚒𝚝 𝙲𝚑𝚞𝚊̂̉𝚗 𝙽𝚑𝚊̂́𝚝",
+      title: "<a:ahentick:1116681945947058237> ĐÁNH GIÁ UY TÍN • SHARK STORE",
 
-      description: function (userMessage, orderCount) {
+      description: function (userMessage, orderCount, author) {
         const productName = userMessage
           .replace(/^\+\s*(1\s*)?legit\s*/i, "")
           .trim();
-        const productDisplay = productName ? `: \`${productName}\`` : "";
-        const orderText = orderCount
-          ? `\n> 🏆 **Đơn hàng uy tín thứ #${orderCount}** của Shark Store!`
+        const productDisplay = productName ? `\`${productName}\`` : "`Đơn hàng Shark Store`";
+        const customerLine = author ? `> 👤 **Khách hàng:** ${author}\n` : "";
+        const orderLine = orderCount
+          ? `> 🏆 **Đơn hàng uy tín thứ:** **#${orderCount}**\n`
           : "";
 
-        return `
-<a:ahentick:1116681945947058237> **+1 Legit đơn hàng của bạn**${productDisplay}${orderText}
-
-**<:7899shinystar1:1512142913428258867> 𝙲𝚊̉𝚖 𝙾̛𝚗 𝙱𝚊̣𝚗 𝙳𝚊̃ 𝙼𝚞𝚊 𝙷𝚊̀𝚗𝚐 𝚄̉𝚗𝚐 𝙷𝚘̣̂ 𝚂𝚑𝚘𝚙 <:1661shinystar6:1512141829758386226>**
-`;
+        return (
+          `${customerLine}` +
+          `> 📦 **Sản phẩm:** ${productDisplay}\n` +
+          `${orderLine}\n` +
+          `<:7899shinystar1:1512142913428258867> **Cảm ơn bạn đã tin tưởng và ủng hộ Shark Store!** <:1661shinystar6:1512141829758386226>`
+        );
       },
-      color: 0x57f287,
+      color: 0x00ff99,
       gifUrl: branding.legit,
     },
   },
