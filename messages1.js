@@ -1,5 +1,20 @@
 const branding = require("./branding.js");
 
+const TICKET_ORDER_URL =
+  "https://discord.com/channels/1013847341649887232/1242745256819167273";
+
+const ORDER_FOOTER_FIELD = {
+  name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
+  value: `> Bấm Vào Đây ${TICKET_ORDER_URL} Để Tạo Đơn.`,
+  inline: false,
+};
+
+const item = (emoji, label, price) => ({
+  name: `${emoji} ${label}:`,
+  value: `\`\`\`PRICE : ${price}\`\`\``,
+  inline: false,
+});
+
 module.exports = {
   mainPriceList: {
     title: "Bảng Giá Shark St0re <:acherryblossombl:1116689608005124096>",
@@ -18,7 +33,7 @@ module.exports = {
     {
       id: "discord_nicho",
       label: "N1tr0 B00st",
-      description: "N1tr0 D1sc0rd Giá Siu Rẻ.",
+      description: "N1tr0 D1sc0rd Chính Chủ & Login.",
       emoji: "<a:4563paymentnitro:1407393939522322645>",
       embed: {
         title: "💎 Bảng Giá N1tr0 B00st 💎",
@@ -27,453 +42,257 @@ module.exports = {
         thumbnailUrl:
           "https://media.discordapp.net/attachments/1160008472893603871/1511358992079786034/standard_5.gif?ex=6a22cd3f&is=6a217bbf&hm=93bb4f81fba8fd34588b38992af63ff30c2e0e214af64fa4315013805f3a857f&=&width=320&height=320",
         fields: [
-          {
-            name: "<a:4563paymentnitro:1407393939522322645> L1ch0 Bust L0g1n 2 Tháng:",
-            value: "```PRICE : 130.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<a:4563paymentnitro:1407393939522322645> L1ch0 Bust L0g1n 4 Tháng:",
-            value: "```PRICE : 230.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<a:4563paymentnitro:1407393939522322645> L1ch0 Bust L0g1n 6 Tháng:",
-            value: "```PRICE : 350.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<a:4563paymentnitro:1407393939522322645> L1ch0 Bust L0g1n 1 Năm:",
-            value: "```PRICE : 800.000 VND```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 1 Tháng", "140.000 VNĐ"),
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 2 Tháng", "170.000 VNĐ"),
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 4 Tháng", "310.000 VNĐ"),
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 6 Tháng", "450.000 VNĐ"),
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 12 Tháng (Gia Hạn Hàng Tháng)", "870.000 VNĐ"),
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n 12 Tháng (Nâng 1 Lần Trọn Gói)", "1.190.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "discord_trial",
       label: "N1tr0 Trial",
-      description: "N1tr0 Dành Cho Tài Khoảng Mới.",
+      description: "N1tr0 Dành Cho Tài Khoản Tạo Trên 1 Tháng.",
       emoji: "<:53164nitrostyleopal:1407393950687297708>",
       embed: {
         title: "Bảng giá N1tr0 Trial",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<a:4563paymentnitro:1407393939522322645> L1ch0 Bust Trial 4 Tháng:",
-            value: "```PRICE : 130.000 VND```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<a:4563paymentnitro:1407393939522322645>", "L1ch0 Bust L0g1n Trial (Lần Đầu) 4 Tháng", "130.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "decor_discord",
       label: "Decor D1sc0rd",
-      description: "Khung Dec0r & Hiệu Ứng Giá Rẻ.",
+      description: "Khung Dec0r & Hiệu Ứng Profile Độc Lạ.",
       emoji: "<:acherryblossombl:1116689608005124096>",
       embed: {
         title: "Bảng Giá Khung Dec0r & Hiệu Ứng",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~66.000 VND~~ → 50.000 VNĐ:",
-            value: "```PRICE : 50.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~72.000 VND~~ → 60.000 VNĐ:",
-            value: "```PRICE : 60.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~79.000 VND~~ → 65.000 VNĐ:",
-            value: "```PRICE : 65.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~92.000 VND~~ → 75.000 VNĐ:",
-            value: "```PRICE : 75.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~111.000 VND~~ → 85.000 VNĐ:",
-            value: "```PRICE : 85.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~131.000 VND~~ → 100.000 VNĐ:",
-            value: "```PRICE : 100.000 VND```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~141.000 VND~~ → 110.000 VNĐ:",
-            value: "```PRICE : 110.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:acherryblossombl:1116689608005124096> ~~189.000 VND~~ → 170.000 VNĐ:",
-            value: "```PRICE : 170.000 VND```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:acherryblossombl:1116689608005124096>", "Liên Hệ Tư Vấn Mẫu Decor Ưng Ý", "Liên Hệ (Tạo Ticket gửi mẫu để báo giá)"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "boost_sv",
       label: "B00st Server",
-      description: "Nâng Cấp Máy Chủ Của Bạn.",
+      description: "Nâng Cấp Máy Chủ Lên Level 3.",
       emoji: "<:21366galaxystore:1512143059243241552>",
       embed: {
         title: "Bảng Giá B00st Server",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:21366galaxystore:1512143059243241552> 14x Boost Server Lv3 4 Tháng:",
-            value: "```PRICE: 650.000 VNĐ (BH 3 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:21366galaxystore:1512143059243241552> 28x Boost Server Lv3 4 Tháng:",
-            value: "```PRICE: 950.000 VNĐ (BH 3 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:21366galaxystore:1512143059243241552> Lẻ 2x Đến 10x Bust Server Lv3 4 Tháng (75k/2x):",
-            value: "```PRICE: 90.000 VNĐ (2 B00ST)```",
-            inline: false,
-          },
-          {
-            name: "<:21366galaxystore:1512143059243241552> 14x Boost Server Lv3 1 Tháng:",
-            value: "```PRICE: 200.000 VNĐ (BH 1 THÁNG)```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:21366galaxystore:1512143059243241552>", "14x Boost Server Lv3 1 Tháng", "260.000 VNĐ"),
+          item("<:21366galaxystore:1512143059243241552>", "14x Boost Server Lv3 2 Tháng", "350.000 VNĐ"),
+          item("<:21366galaxystore:1512143059243241552>", "14x Boost Server Lv3 4 Tháng", "630.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "sporify_premium",
       label: "Sp0t1fy Pr3mium",
-      description: "Nghe nhạc không quảng cáo.",
+      description: "Nghe nhạc bản quyền không quảng cáo.",
       emoji: "<:35773spotify:1407413986340765787>",
       embed: {
         title: "Bảng Giá Sp0tify Premium",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:35773spotify:1407413986340765787> Spotify Premium 1 Năm Indivadual (Cá Nhân):",
-            value: "```PRICE : 650.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:35773spotify:1407413986340765787> Spotify Premium 1 Năm (Chính Chủ Add Family):",
-            value: "```PRICE : 350.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:35773spotify:1407413986340765787>", "Spotify Individual 1 Tháng (Chính Chủ)", "70.000 VNĐ"),
+          item("<:35773spotify:1407413986340765787>", "Spotify Individual 3 Tháng (Chính Chủ)", "190.000 VNĐ"),
+          item("<:35773spotify:1407413986340765787>", "Spotify Individual 6 Tháng (Chính Chủ)", "350.000 VNĐ"),
+          item("<:35773spotify:1407413986340765787>", "Spotify Individual 12 Tháng (Chính Chủ)", "630.000 VNĐ"),
+          item("<:35773spotify:1407413986340765787>", "Spotify Premium 6 Tháng (Add Fam)", "210.000 VNĐ"),
+          item("<:35773spotify:1407413986340765787>", "Spotify Premium 12 Tháng (Add Fam)", "350.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "yt_premium",
       label: "Y0utub3 Premium",
-      description: "Y0utube Không Quảng Cáo.",
+      description: "Y0utube Không Quảng Cáo & YouTube Music.",
       emoji: "<:6409youtubegif:1512142884894412870>",
       embed: {
         title: "Bảng Giá Y0uTube Premium",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:6409youtubegif:1512142884894412870> Youtube Premium 1 Tháng (Family):",
-            value: "```PRICE : 45.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:6409youtubegif:1512142884894412870> Youtube Premium 3 Tháng (Family):",
-            value: "```PRICE : 100.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:6409youtubegif:1512142884894412870> Youtube Premium 6 Tháng (Family):",
-            value: "```PRICE : 180.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:6409youtubegif:1512142884894412870> Youtube Premium 1 Năm (Cá Nhân):",
-            value: "```PRICE : 900.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 1 Tháng (Chính Chủ)", "40.000 VNĐ"),
+          item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 3 Tháng (Chính Chủ)", "210.000 VNĐ"),
+          item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 6 Tháng (Chính Chủ)", "400.000 VNĐ"),
+          item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 12 Tháng (Chính Chủ)", "700.000 VNĐ"),
+          item("<:6409youtubegif:1512142884894412870>", "YouTube Premium 1 Tháng (Chủ Fam - Add 5 Người)", "100.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "netflix_premium",
       label: "Netflix Premium",
-      description: "Xem Netflix Riêng Tư.",
+      description: "Xem Netflix 4K Ultra HD Riêng Tư.",
       emoji: "<a:Netflix:1395766615055794376>",
       embed: {
         title: "Bảng Giá Netflix Premium",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:9827netflixlogo:1512143036300132382> Netflix Riêng Tư 1 Tháng:",
-            value: "```PRICE : 75.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:9827netflixlogo:1512143036300132382> Netflix Riêng Tư 3 Tháng:",
-            value: "```PRICE : 200.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:9827netflixlogo:1512143036300132382> Netflix Riêng Tư 6 Tháng:",
-            value: "```PRICE : 360.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:9827netflixlogo:1512143036300132382> Netflix Riêng Tư 1 Năm:",
-            value: "```PRICE : 680.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:9827netflixlogo:1512143036300132382> Netflix Extra Riêng Tư 1 Tháng:",
-            value: "```PRICE : 90.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Private (1 Slot Riêng) 1 Tháng", "80.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Private (1 Slot Riêng) 3 Tháng", "230.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Private (1 Slot Riêng) 6 Tháng", "420.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Private (1 Slot Riêng) 12 Tháng", "770.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Extra (1 Acc Riêng Tư) 1 Tháng", "130.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Extra (1 Acc Riêng Tư) 3 Tháng", "380.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Extra (1 Acc Riêng Tư) 6 Tháng", "760.000 VNĐ"),
+          item("<:9827netflixlogo:1512143036300132382>", "Netflix Extra (1 Acc Riêng Tư) 12 Tháng", "1.470.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "chatgpt",
       label: "Chat GPT",
-      description: "Chat GPT PLUS - AI Trí Tuệ Nhân Tạo.",
+      description: "Chat GPT Plus - GPT-4o, GPT-o1 & DALL-E.",
       emoji: "<:44559newchatgptlogoround:1512143360696127770>",
       embed: {
-        title: "Bảng Giá Chat GPT",
+        title: "Bảng Giá Chat GPT Plus",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat GPT Plus 1 Tháng (Cá Nhân):",
-            value: "```PRICE : 500.000 VNĐ (BH 1 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat GPT Plus 1 Tháng:",
-            value: "```PRICE : 200.000 VNĐ (KHÔNG BH)```",
-            inline: false,
-          },
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat GPT Plus 1 Tháng (Cấp Acc):",
-            value: "```PRICE : 350.000 VNĐ (BH 1 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat Add Team 1 Tháng (Chính Chủ):",
-            value: "```PRICE : 150.000 VNĐ (BH 1 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat Add Team (Share) 1 Tháng (Cấp Acc):",
-            value: "```PRICE : 60.000 VNĐ (BH 1 THÁNG)```",
-            inline: false,
-          },
-          {
-            name: "<:44559newchatgptlogoround:1512143360696127770> Chat GPT Go 6 Tháng:",
-            value: "```PRICE : 350.000 VNĐ (KHÔNG BH)```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:44559newchatgptlogoround:1512143360696127770>", "Chat GPT Plus 1 Tháng (Cấp Acc)", "140.000 VNĐ"),
+          item("<:44559newchatgptlogoround:1512143360696127770>", "Chat GPT Plus 1 Tháng (Nâng Cấp Chính Chủ)", "660.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
+        ],
+      },
+    },
+    {
+      id: "super_grok",
+      label: "Super Grok",
+      description: "Mô hình AI siêu thông minh từ xAI.",
+      emoji: "⚡",
+      embed: {
+        title: "⚡ Bảng Giá Super Grok",
+        color: 0x9b59b6,
+        imageUrl: branding.banner,
+        fields: [
+          item("⚡", "Super Grok 1 Tháng (Cấp Acc)", "210.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "gg_one",
-      label: "G00gle One",
-      description: "Dung lượng Drive, Ảnh, Gmail.",
+      label: "Gemini Pro / Drive 5TB",
+      description: "Gemini Pro AI + Dung lượng Google Drive 5TB.",
       emoji: "<:3935googlechrome:1512142425920110602>",
       embed: {
-        title: "Bảng Giá GO0gle One",
+        title: "Bảng Giá Gemini Pro / Google Drive 5TB",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:3935googlechrome:1512142425920110602> GO0gle One 2Tb 1 Năm:",
-            value: "```PRICE : 400.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:3935googlechrome:1512142425920110602> GO0gle One 5Tb 1 Năm:",
-            value: "```PRICE : 600.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:3935googlechrome:1512142425920110602>", "Gemini Pro / Drive 5TB 4 Tháng", "140.000 VNĐ"),
+          item("<:3935googlechrome:1512142425920110602>", "Gemini Pro / Drive 5TB 12 Tháng", "350.000 VNĐ"),
+          item("<:3935googlechrome:1512142425920110602>", "Gemini Pro / Drive 5TB 18 Tháng (Chủ Fam)", "2.100.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "adobe",
       label: "Ad0be Creative Cloud",
-      description: "Tài Khoảng Ad0be Bản Quyền Full App.",
+      description: "Tài Khoản Ad0be Bản Quyền Full App (20+ app).",
       emoji: "<:70357adobe:1407393960938180688>",
       embed: {
-        title: "Bảng Giá Adobe Creative Cloud",
+        title: "Bảng Giá Adobe Creative Cloud Full App",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:70357adobe:1407393960938180688> Adobe Creative Cloud 80Gb 1 Năm (1 Máy):",
-            value: "```PRICE : 700.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:70357adobe:1407393960938180688> Adobe Creative Cloud 1 Tháng (Cấp Acc):",
-            value: "```PRICE : 150.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:70357adobe:1407393960938180688> Adobe Creative Cloud 80Gb 1 Năm (2 Máy):",
-            value: "```PRICE : 1.250.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:70357adobe:1407393960938180688>", "Adobe Pro (Full App) 1 Tháng", "120.000 VNĐ"),
+          item("<:70357adobe:1407393960938180688>", "Adobe Pro (Full App) 3 Tháng", "280.000 VNĐ"),
+          item("<:70357adobe:1407393960938180688>", "Adobe Pro (Full App) 6 Tháng", "490.000 VNĐ"),
+          item("<:70357adobe:1407393960938180688>", "Adobe Pro (Full App) 12 Tháng", "910.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "capcut_pro",
       label: "Capcut Pro",
-      description: "Edit Nâng Cao Cùng Capcut.",
+      description: "Edit Nâng Cao, Hiệu Ứng Pro & Xuất 4K.",
       emoji: "<:69836capcut:1407393955762667733>",
       embed: {
         title: "Bảng Giá Capcut Pro",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:69836capcut:1407393955762667733> Capcut Pro 6 Tháng (Cá Nhân):",
-            value: "```PRICE : 150.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:69836capcut:1407393955762667733> Capcut Pro 1 Năm Share:",
-            value: "```PRICE : 450.000 VNĐ (1 MÁY)```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:69836capcut:1407393955762667733>", "CapCut Pro 1 Tháng (Cấp Acc)", "110.000 VNĐ"),
+          item("<:69836capcut:1407393955762667733>", "CapCut Pro 12 Tháng (Nâng Cấp Chính Chủ)", "700.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
     {
       id: "canva_pro",
       label: "Canva Pro",
-      description: "Chỉnh Sửa Hình Ảnh Nâng Cao Cùng Canva Pro.",
+      description: "Mở Khóa Template, Kho Ảnh 100M+ & AI Magic.",
       emoji: "<:41448canva:1407393947898216528>",
       embed: {
         title: "Bảng Giá Canva Pro",
         color: 0x9b59b6,
         imageUrl: branding.banner,
         fields: [
-          {
-            name: "<:41448canva:1407393947898216528> Canva Pro 1 Năm:",
-            value: "```PRICE : 100.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:41448canva:1407393947898216528> Canva Pro Trọn Đời (Lifetime):",
-            value: "```PRICE : 400.000 VNĐ```",
-            inline: false,
-          },
-          {
-            name: "<:41448canva:1407393947898216528> Canva Edu Trọn Đời (Bảo Hành 1 Năm):",
-            value: "```PRICE : 150.000 VNĐ```",
-            inline: false,
-          },
-
-          {
-            name: "> 📌 Vui Lòng Chọn Sản Phẩm Phù Hợp Với Nhu Cầu",
-            value:
-              "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
-            inline: false,
-          },
+          item("<:41448canva:1407393947898216528>", "Canva Edu 12 Tháng (Chính Chủ)", "140.000 VNĐ"),
+          ORDER_FOOTER_FIELD,
+        ],
+      },
+    },
+    {
+      id: "facebook_service",
+      label: "Dịch Vụ Facebook",
+      description: "Tăng Like, Follow, View, Member tương tác thật.",
+      emoji: "📘",
+      embed: {
+        title: "📘 Bảng Giá Dịch Vụ Facebook",
+        color: 0x1877f2,
+        imageUrl: branding.banner,
+        fields: [
+          item("📘", "Tăng Like Bài Viết", "Liên Hệ"),
+          item("📘", "Tăng View Story", "Liên Hệ"),
+          item("📘", "Tăng Follow Cá Nhân", "Liên Hệ"),
+          item("📘", "Tăng Follow Fanpage", "Liên Hệ"),
+          item("📘", "Tăng Thích/Theo Dõi Fanpage", "Liên Hệ"),
+          item("📘", "Tăng Thành Viên Nhóm", "Liên Hệ"),
+          ORDER_FOOTER_FIELD,
+        ],
+      },
+    },
+    {
+      id: "tiktok_service",
+      label: "Dịch Vụ TikTok",
+      description: "Tăng View, Follow, Tim, Share đẩy xu hướng.",
+      emoji: "🎵",
+      embed: {
+        title: "🎵 Bảng Giá Dịch Vụ TikTok",
+        color: 0x00f2ea,
+        imageUrl: branding.banner,
+        fields: [
+          item("🎵", "Tăng Lượt Xem (View)", "Liên Hệ"),
+          item("🎵", "Tăng Follow Kênh", "Liên Hệ"),
+          item("🎵", "Tăng Tim Video", "Liên Hệ"),
+          item("🎵", "Tăng Lượt Share", "Liên Hệ"),
+          item("🎵", "Tăng Yêu Thích (Lưu Video)", "Liên Hệ"),
+          ORDER_FOOTER_FIELD,
         ],
       },
     },
@@ -529,7 +348,7 @@ module.exports = {
           },
           {
             name: "> 📌 Đặt Làm Bot Ngay",
-            value: "> Bấm Vào Đây https://discord.com/channels/1013847341649887232/1242745256819167273 Để Tạo Đơn.",
+            value: `> Bấm Vào Đây ${TICKET_ORDER_URL} Để Tạo Đơn.`,
             inline: false,
           },
         ],
