@@ -1838,11 +1838,17 @@ client.on("messageCreate", async (message) => {
   // 2. Lệnh tiền tố (Prefix: .)
   const prefix = ".";
   if (message.content.startsWith(prefix)) {
-    const args = message.content.slice(prefix.length).trim().split(/ +/);
+    const args = message.content.slice(prefix.length).trim().split(/\s+/);
     const commandName = args.shift()?.toLowerCase();
 
-    if (commandName === "banggia") {
-      await sendPriceList(message);
+    try {
+      if (commandName === "banggia") {
+        await sendPriceList(message);
+      } else if (commandName === "qr") {
+        await qrCommand.executeMessage(message, args);
+      }
+    } catch (error) {
+      console.error(`❌ Lỗi khi xử lý lệnh .${commandName}:`, error);
     }
   }
 });
