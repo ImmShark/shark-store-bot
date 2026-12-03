@@ -392,9 +392,61 @@ async function checkAndRestoreLegitState() {
   }
 }
 
+function isStaffOrAdmin(member, userId) {
+  return (
+    userId === config.OWNER_ID ||
+    Boolean(member?.permissions?.has(PermissionFlagsBits.Administrator)) ||
+    Boolean(member?.roles?.cache?.has(config.STAFF_ROLE_ID))
+  );
+}
+
+function isTicketChannelContext(guildId, channel) {
+  if (!channel) return false;
+  return (
+    channel.id === config.TICKET_CHANNEL_ID ||
+    Boolean(guildSettings[guildId]?.tickets?.[channel.id]) ||
+    /^ticket-/i.test(channel.name || "")
+  );
+}
+
+function canCustomerViewPriceList(guildId, channel, member, userId) {
+  if (isStaffOrAdmin(member, userId)) return true;
+  return !isTicketChannelContext(guildId, channel);
+}
+
+async function guardCustomerPriceList(target) {
+  const guildId = target.guildId || target.guild?.id;
+  const userId = target.user?.id || target.author?.id;
+  if (canCustomerViewPriceList(guildId, target.channel, target.member, userId)) {
+    return true;
+  }
+
+  const isInteraction = Boolean(
+    target.isChatInputCommand?.() || target.isButton?.(),
+  );
+  const reply = await target
+    .reply(
+      isInteraction
+        ? { content: TICKET_PRICE_BLOCK_MSG, ephemeral: true }
+        : {
+            content: TICKET_PRICE_BLOCK_MSG,
+            allowedMentions: { repliedUser: false },
+          },
+    )
+    .catch(() => null);
+  if (!isInteraction && reply) {
+    setTimeout(() => reply.delete().catch(() => {}), 8000);
+  }
+  return false;
+}
+
+const TICKET_PRICE_BLOCK_MSG =
+  `ℹ️ Kênh Ticket chỉ dùng để mua hàng, bảo hành và hỗ trợ. Vui lòng xem bảng giá tại kênh Bảng Giá hoặc trên web: ${config.SHOP_URL}`;
+
 // Các nút CTA dùng chung cho bảng giá, ticket, verify, welcome.
 function buildQuickActionRow({
   buyLabel = "Tạo Đơn Mua Hàng",
+  supportLabel = "Hỗ Trợ",
   includeSupport = false,
   includePriceList = false,
   webLabel = "Website",
@@ -422,7 +474,7 @@ function buildQuickActionRow({
     row.addComponents(
       new ButtonBuilder()
         .setCustomId("support_ticket")
-        .setLabel("Hỗ Trợ")
+        .setLabel(supportLabel)
         .setEmoji("<:7899shinystar1:1512142913428258867>")
         .setStyle(ButtonStyle.Secondary),
     );
@@ -439,6 +491,8 @@ function buildQuickActionRow({
 
 // Hàm gửi Bảng Giá chung
 async function sendPriceList(interactionOrMessage) {
+  if (!(await guardCustomerPriceList(interactionOrMessage))) return;
+
   const isButton = Boolean(interactionOrMessage.isButton?.());
   const isSlash = Boolean(interactionOrMessage.isChatInputCommand?.());
   const channelId =
@@ -1233,18 +1287,17 @@ client.on("interactionCreate", async (interaction) => {
         const embed = new EmbedBuilder()
           .setColor("#0099ff")
           .setAuthor({
-            name: "SHARK STORE • TRUNG TÂM HỖ TRỢ & MUA HÀNG",
+            name: "SHARK STORE • MUA HÀNG & BẢO HÀNH",
             iconURL: branding.logo,
             url: config.SHOP_URL,
           })
           .setTitle(
-            "<a:kingscrown:1116681967505784862> ĐẶT HÀNG & HỖ TRỢ KHÁCH HÀNG",
+            "<a:kingscrown:1116681967505784862> ĐẶT HÀNG & BẢO HÀNH / HỖ TRỢ",
           )
           .setThumbnail(branding.logo)
           .setDescription(
-            `<a:heartCopy:1110555799777972226> Chọn nút bên dưới để mở kênh Ticket riêng tư với nhân viên shop.\n\n` +
-              `> <a:bongocat:1110555770346545173> **Xem Bảng Giá:** Bấm nút **Xem Bảng Giá**, gõ \`/banggia\` hoặc \`.banggia\`\n` +
-              `> <a:pin1999:1116682907675799573> **Chính sách:** Giao nhanh tự động • Check Legit 24h tại <#${config.LEGIT_CHANNEL_ID}>`,
+            `<a:heartCopy:1110555799777972226> Chọn nút bên dưới để **Mua Hàng**, yêu cầu **Bảo Hành / Hỗ Trợ** hoặc truy cập **Website**.\n\n` +
+              `> <a:pin1999:1116682907675799573> **Chính sách:** Giao nhanh tự động • Bảo hành 1-đổi-1 (Check Legit 24h tại <#${config.LEGIT_CHANNEL_ID}>)`,
           )
           .addFields(
             { name: "⚡ Tốc Độ", value: "`Xử lý nhanh 24/7`", inline: true },
@@ -1260,9 +1313,10 @@ client.on("interactionCreate", async (interaction) => {
 
         const row = buildQuickActionRow({
           buyLabel: "Mua Hàng",
+          supportLabel: "Bảo Hành / Hỗ Trợ",
           includeSupport: true,
-          includePriceList: true,
-          webLabel: "Website",
+          includePriceList: false,
+          webLabel: "Xem Web",
         });
 
         return await interaction.reply({
