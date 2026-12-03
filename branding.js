@@ -10,7 +10,12 @@ const ASSETS_DIR = path.join(__dirname, "assets");
 
 const IMAGES = {
   logo: {
-    candidates: ["logo.gif", "logo.png", "logo.webp"],
+    candidates: [
+      "logo.png",
+      "ChatGPT Image 01_33_58 5 thg 6, 2026.png",
+      "logo.gif",
+      "logo.webp",
+    ],
     attachmentPrefix: "logo",
     fallback: config.IMAGES.logo,
   },

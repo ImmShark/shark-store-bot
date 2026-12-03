@@ -39,6 +39,13 @@ async function run() {
 
   await qr.executeMessage(fakeMessage, ["300k"]);
   let embed = replies.at(-1).embeds[0].toJSON();
+  assert.equal(embed.thumbnail, undefined);
+  assert.equal(embed.author, undefined);
+  assert.equal(embed.fields.length, 3);
+  assert.deepEqual(
+    embed.fields.map((f) => Boolean(f.inline)),
+    [true, true, false],
+  );
   assert.ok(embed.fields.some((f) => /300\.000 VNĐ/.test(f.value)));
   assert.match(embed.image.url, /amount=300000/);
   assert.match(embed.image.url, /des=SHARKSTORE/);

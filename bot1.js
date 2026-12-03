@@ -516,20 +516,15 @@ async function sendPriceList(interactionOrMessage) {
   }
 
   const mainData = messages.mainPriceList;
+  const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
   const mainEmbed = new EmbedBuilder()
-    .setAuthor({
-      name: "SHARK STORE • DIGITAL MARKETPLACE",
-      iconURL: branding.logo,
-      url: config.SHOP_URL,
-    })
     .setTitle(mainData.title)
     .setDescription(mainData.description)
     .setColor(mainData.color)
-    .setThumbnail(branding.logo)
     .setImage(mainData.imageUrl)
     .setFooter({
       text: mainData.footer.text,
-      iconURL: mainData.footer.iconURL,
+      iconURL: botIcon,
     })
     .setTimestamp();
 
@@ -555,7 +550,9 @@ async function sendPriceList(interactionOrMessage) {
   const payload = {
     embeds: [mainEmbed],
     components: [menuRow, actionRow],
-    files: branding.collectFiles("logo", "banner"),
+    files: branding.collectFiles(
+      ...(client.user?.displayAvatarURL?.() ? ["banner"] : ["logo", "banner"]),
+    ),
   };
 
   if (isSlash || isButton) {
@@ -682,14 +679,10 @@ function formatWelcomeMessage(template, member) {
 }
 
 function buildWelcomePayload(member, welcome) {
+  const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
   const embed = new EmbedBuilder()
     .setColor("#0099ff")
-    .setAuthor({
-      name: `CHÀO MỪNG ĐẾN VỚI ${member.guild.name.toUpperCase()}`,
-      iconURL: branding.logo,
-      url: config.SHOP_URL,
-    })
-    .setTitle("🎉 CƯ DÂN MỚI ĐÃ XUẤT HIỆN!")
+    .setTitle(`🎉 CHÀO MỪNG ĐẾN VỚI ${member.guild.name.toUpperCase()}`)
     .setDescription(
       formatWelcomeMessage(welcome?.message || DEFAULT_WELCOME_MESSAGE, member),
     )
@@ -697,7 +690,7 @@ function buildWelcomePayload(member, welcome) {
     .setImage(branding.banner)
     .setFooter({
       text: `${member.guild.name} • Cư dân thứ ${member.guild.memberCount} • Bảo hành 1-đổi-1`,
-      iconURL: branding.logo,
+      iconURL: botIcon,
     })
     .setTimestamp();
   return {
@@ -710,7 +703,9 @@ function buildWelcomePayload(member, welcome) {
         webLabel: "Website Shop",
       }),
     ],
-    files: branding.collectFiles("logo", "banner"),
+    files: branding.collectFiles(
+      ...(client.user?.displayAvatarURL?.() ? ["banner"] : ["logo", "banner"]),
+    ),
   };
 }
 
@@ -1230,15 +1225,10 @@ client.on("interactionCreate", async (interaction) => {
         }
 
         // 3. Gửi Embed và Nút Bấm Verify vào kênh
+        const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
         const verifyEmbed = new EmbedBuilder()
           .setColor("#00FF99")
-          .setAuthor({
-            name: "SHARK STORE • CỔNG XÁC MINH",
-            iconURL: branding.logo,
-            url: config.SHOP_URL,
-          })
-          .setTitle("🛡️ CỔNG XÁC MINH THÀNH VIÊN")
-          .setThumbnail(branding.logo)
+          .setTitle("🛡️ CỔNG XÁC MINH THÀNH VIÊN • SHARK STORE")
           .setDescription(
             `<a:kingscrown:1116681967505784862> Chào mừng bạn đến với **Shark Store**! 🦈\n\n` +
               `Nhấn nút **Xác Minh Ngay** bên dưới để mở khóa toàn bộ kênh <#${config.TICKET_CHANNEL_ID}>, bảng giá và nhận quyền thành viên.\n\n` +
@@ -1247,7 +1237,7 @@ client.on("interactionCreate", async (interaction) => {
           .setImage(branding.banner)
           .setFooter({
             text: "Shark Store • Nhấn nút bên dưới để hoàn tất xác minh",
-            iconURL: branding.logo,
+            iconURL: botIcon,
           })
           .setTimestamp();
 
@@ -1267,7 +1257,11 @@ client.on("interactionCreate", async (interaction) => {
         await verifyChannel.send({
           embeds: [verifyEmbed],
           components: [verifyRow],
-          files: branding.collectFiles("logo", "banner"),
+          files: branding.collectFiles(
+            ...(client.user?.displayAvatarURL?.()
+              ? ["banner"]
+              : ["logo", "banner"]),
+          ),
         });
 
         return await interaction.editReply({
@@ -1284,17 +1278,12 @@ client.on("interactionCreate", async (interaction) => {
           });
         }
 
+        const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
         const embed = new EmbedBuilder()
           .setColor("#0099ff")
-          .setAuthor({
-            name: "SHARK STORE • MUA HÀNG & BẢO HÀNH",
-            iconURL: branding.logo,
-            url: config.SHOP_URL,
-          })
           .setTitle(
             "<a:kingscrown:1116681967505784862> ĐẶT HÀNG & BẢO HÀNH / HỖ TRỢ",
           )
-          .setThumbnail(branding.logo)
           .setDescription(
             `<a:heartCopy:1110555799777972226> Chọn nút bên dưới để **Mua Hàng**, yêu cầu **Bảo Hành / Hỗ Trợ** hoặc truy cập **Website**.\n\n` +
               `> <a:pin1999:1116682907675799573> **Chính sách:** Giao nhanh tự động • Bảo hành 1-đổi-1 (Check Legit 24h tại <#${config.LEGIT_CHANNEL_ID}>)`,
@@ -1307,7 +1296,7 @@ client.on("interactionCreate", async (interaction) => {
           .setImage(branding.banner)
           .setFooter({
             text: "Vui lòng không spam ticket để được phục vụ nhanh nhất!",
-            iconURL: branding.logo,
+            iconURL: botIcon,
           })
           .setTimestamp();
 
@@ -1322,7 +1311,11 @@ client.on("interactionCreate", async (interaction) => {
         return await interaction.reply({
           embeds: [embed],
           components: [row],
-          files: branding.collectFiles("logo", "banner"),
+          files: branding.collectFiles(
+            ...(client.user?.displayAvatarURL?.()
+              ? ["banner"]
+              : ["logo", "banner"]),
+          ),
         });
       }
 
@@ -1839,33 +1832,18 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
       );
 
       // Embed thông tin Ticket
+      const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
       const ticketEmbed = new EmbedBuilder()
         .setColor(isBuy ? "#00FF99" : "#0099ff")
-        .setAuthor({
-          name: "SHARK STORE • HỆ THỐNG TICKET 24/7",
-          iconURL: branding.logo,
-          url: config.SHOP_URL,
-        })
         .setTitle(
-          `<a:39411brownbow:1515288160727339028> ${isBuy ? "ĐƠN MUA HÀNG MỚI" : "YÊU CẦU HỖ TRỢ"}`,
+          `<a:39411brownbow:1515288160727339028> ${isBuy ? "ĐƠN MUA HÀNG MỚI" : "YÊU CẦU HỖ TRỢ / BẢO HÀNH"}`,
         )
         .setThumbnail(interaction.user.displayAvatarURL({ size: 256 }))
+        .setDescription(
+          `<a:7922_Letter_S:1515219656627982346> **Khách Hàng:** ${interaction.user}\n` +
+            `<a:6869_Letter_H:1515219767944941769> **Mã Ticket:** \`${ticketCode}\`  •  **Loại:** \`${isBuy ? "Mua Hàng" : "Bảo Hành / Hỗ Trợ"}\``,
+        )
         .addFields(
-          {
-            name: "<a:7922_Letter_S:1515219656627982346> Khách Hàng",
-            value: `${interaction.user}`,
-            inline: true,
-          },
-          {
-            name: "<a:6869_Letter_H:1515219767944941769> Mã Ticket",
-            value: `\`${ticketCode}\``,
-            inline: true,
-          },
-          {
-            name: "<a:3469_Letter_A:1515219634255565002> Loại Yêu Cầu",
-            value: `\`${isBuy ? "Mua Hàng" : "Hỗ Trợ"}\``,
-            inline: true,
-          },
           {
             name: "<a:6939_Letter_R:1515212884517326849> Sản Phẩm / Nội Dung",
             value: `**${product}**`,
@@ -1879,7 +1857,7 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
         )
         .setFooter({
           text: "Nhân viên Shark Store sẽ hỗ trợ bạn ngay trong giây lát!",
-          iconURL: branding.logo,
+          iconURL: botIcon,
         })
         .setTimestamp();
 
@@ -1888,8 +1866,11 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
       // Nếu là đơn mua hàng -> Tái sử dụng Embed VietQR chuẩn kèm mã Ticket
       if (isBuy) {
         embedsToSend.push(
-          qrCommand.buildQrPayload({ memo: ticketMemo, isTicket: true })
-            .embeds[0],
+          qrCommand.buildQrPayload({
+            memo: ticketMemo,
+            isTicket: true,
+            botAvatarUrl: botIcon,
+          }).embeds[0],
         );
       }
 
@@ -1897,7 +1878,9 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
         content: `${interaction.user} | <@&${config.STAFF_ROLE_ID}>`,
         embeds: embedsToSend,
         components: [ticketActionRow],
-        files: branding.collectFiles("logo"),
+        files: client.user?.displayAvatarURL?.()
+          ? []
+          : branding.collectFiles("logo"),
       });
 
       return await interaction.reply({
@@ -1915,19 +1898,14 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
         );
 
         if (category) {
+          const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
           const categoryEmbed = new EmbedBuilder()
-            .setAuthor({
-              name: "SHARK STORE • BẢNG GIÁ DỊCH VỤ",
-              iconURL: branding.logo,
-              url: config.SHOP_URL,
-            })
             .setTitle(category.embed.title)
             .setColor(category.embed.color)
-            .setThumbnail(category.embed.thumbnailUrl || branding.logo)
             .addFields(getPriceFields(interaction.guild.id, category))
             .setFooter({
               text: "Shark Store • Giao nhanh tự động • Bảo hành 1-đổi-1 trọn gói",
-              iconURL: branding.logo,
+              iconURL: botIcon,
             })
             .setTimestamp();
 
@@ -1945,7 +1923,11 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
               }),
             ],
             ephemeral: true,
-            files: branding.collectFiles("logo", "banner"),
+            files: branding.collectFiles(
+              ...(client.user?.displayAvatarURL?.()
+                ? ["banner"]
+                : ["logo", "banner"]),
+            ),
           });
         }
       }

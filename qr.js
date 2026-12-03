@@ -1,6 +1,5 @@
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const config = require("./config.js");
-const branding = require("./branding.js");
 const { generateVietQR } = require("./vietqr.js");
 
 const MIN_AMOUNT = 1_000;
@@ -64,6 +63,7 @@ function buildQrPayload({
   amount = null,
   memo = config.BANK_INFO.defaultMemo,
   isTicket = false,
+  botAvatarUrl = null,
 } = {}) {
   const cleanMemo =
     String(memo || config.BANK_INFO.defaultMemo).trim() ||
@@ -78,34 +78,18 @@ function buildQrPayload({
     : "Tuỳ chọn theo đơn hàng";
 
   const embed = new EmbedBuilder()
-    .setAuthor({
-      name: "SHARK STORE • THANH TOÁN VIETQR 24/7",
-      iconURL: branding.logo,
-    })
-    .setTitle(
-      "<a:294064purplepaw:1515288184223825942> THÔNG TIN CHUYỂN KHOẢN",
-    )
+    .setTitle("💳 THÔNG TIN CHUYỂN KHOẢN • VIETQR")
     .setColor("#0099ff")
-    .setThumbnail(branding.logo)
     .setDescription(
-      isTicket
-        ? "> Vui lòng quét mã **VietQR** bên dưới và gửi ảnh **bill chuyển khoản** vào ticket sau khi thanh toán thành công."
-        : "> Quét mã **VietQR** bên dưới trên app ngân hàng để tự động điền số tiền & nội dung.",
+      `> <a:39411brownbow:1515288160727339028> **Ngân hàng:** \`${config.BANK_INFO.bankName}\`  •  **Chủ TK:** \`${config.BANK_INFO.accountName}\`` +
+        (isTicket
+          ? "\n> *Quét mã VietQR bên dưới rồi gửi ảnh bill vào ticket sau khi chuyển khoản.*"
+          : ""),
     )
     .addFields(
       {
-        name: "<a:39411brownbow:1515288160727339028> Ngân Hàng",
-        value: `\`${config.BANK_INFO.bankName}\``,
-        inline: true,
-      },
-      {
         name: "<:3339shinystar2:1512142205094068367> Số Tài Khoản",
         value: `\`${config.BANK_INFO.accountNo}\``,
-        inline: true,
-      },
-      {
-        name: "<:1661shinystar6:1512141829758386226> Chủ Tài Khoản",
-        value: `\`${config.BANK_INFO.accountName}\``,
         inline: true,
       },
       {
@@ -116,19 +100,19 @@ function buildQrPayload({
       {
         name: "<:3629shinystar4:1512142399932076223> Nội Dung CK",
         value: `\`${cleanMemo}\``,
-        inline: true,
+        inline: false,
       },
     )
     .setImage(qrImageUrl)
     .setFooter({
-      text: "Shark Store • Quét mã VietQR để tự động điền tiền & nội dung",
-      iconURL: branding.logo,
+      text: "Quét mã VietQR trên app ngân hàng để tự động điền tiền & nội dung",
+      ...(botAvatarUrl ? { iconURL: botAvatarUrl } : {}),
     })
     .setTimestamp();
 
   return {
     embeds: [embed],
-    files: branding.collectFiles("logo"),
+    files: [],
   };
 }
 
@@ -158,7 +142,13 @@ module.exports = {
     const amount = interaction.options?.getInteger("sotien") || null;
     const memo =
       interaction.options?.getString("noidung") || config.BANK_INFO.defaultMemo;
-    await interaction.reply(buildQrPayload({ amount, memo }));
+    await interaction.reply(
+      buildQrPayload({
+        amount,
+        memo,
+        botAvatarUrl: interaction.client?.user?.displayAvatarURL?.() || null,
+      }),
+    );
   },
 
   async executeMessage(message, args = []) {
@@ -186,7 +176,11 @@ module.exports = {
     }
 
     return await message.reply({
-      ...buildQrPayload({ amount, memo }),
+      ...buildQrPayload({
+        amount,
+        memo,
+        botAvatarUrl: message.client?.user?.displayAvatarURL?.() || null,
+      }),
       allowedMentions: { repliedUser: false },
     });
   },
