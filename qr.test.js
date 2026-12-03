@@ -39,6 +39,7 @@ async function run() {
 
   await qr.executeMessage(fakeMessage, ["300k"]);
   let embed = replies.at(-1).embeds[0].toJSON();
+  assert.match(embed.title, /<a:294064purplepaw:1515288184223825942>/);
   assert.equal(embed.thumbnail, undefined);
   assert.equal(embed.author, undefined);
   assert.equal(embed.fields.length, 3);

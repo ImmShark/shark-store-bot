@@ -78,10 +78,12 @@ function buildQrPayload({
     : "Tuỳ chọn theo đơn hàng";
 
   const embed = new EmbedBuilder()
-    .setTitle("💳 THÔNG TIN CHUYỂN KHOẢN • VIETQR")
+    .setTitle(
+      "<a:294064purplepaw:1515288184223825942> THÔNG TIN CHUYỂN KHOẢN <:vietqr_badge:1578078789768839288>",
+    )
     .setColor("#0099ff")
     .setDescription(
-      `> <a:39411brownbow:1515288160727339028> **Ngân hàng:** \`${config.BANK_INFO.bankName}\`  •  **Chủ TK:** \`${config.BANK_INFO.accountName}\`` +
+      `> <a:39411brownbow:1515288160727339028> **Ngân hàng:** \`${config.BANK_INFO.bankName}\`  •  <:1661shinystar6:1512141829758386226> **Chủ TK:** \`${config.BANK_INFO.accountName}\`` +
         (isTicket
           ? "\n> *Quét mã VietQR bên dưới rồi gửi ảnh bill vào ticket sau khi chuyển khoản.*"
           : ""),

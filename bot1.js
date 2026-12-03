@@ -457,7 +457,7 @@ function buildQuickActionRow({
       new ButtonBuilder()
         .setCustomId("open_price_list")
         .setLabel("Xem Bảng Giá")
-        .setEmoji("🛒")
+        .setEmoji("<:21366galaxystore:1512143059243241552>")
         .setStyle(ButtonStyle.Primary),
     );
   }
@@ -482,7 +482,7 @@ function buildQuickActionRow({
   row.addComponents(
     new ButtonBuilder()
       .setLabel(webLabel)
-      .setEmoji("🌐")
+      .setEmoji("<:shark_web:1578078787122499719>")
       .setStyle(ButtonStyle.Link)
       .setURL(config.SHOP_URL),
   );
@@ -664,11 +664,11 @@ async function handleLegitMessage(message) {
 // ─── Welcome cư dân mới (thay thế bot welcome riêng) ───────────────────────
 
 const DEFAULT_WELCOME_MESSAGE =
-  "Chào mừng {user} đã gia nhập **{server}**! 🎉\n" +
+  "Chào mừng {user} đã gia nhập **{server}**! <a:cheers:1117019549250883655>\n" +
   "Bạn chính thức là cư dân thứ **{memberCount}** của shop.\n\n" +
-  `> 🛒 **Xem Bảng Giá:** Bấm nút bên dưới hoặc dùng \`/banggia\`, \`.banggia\`\n` +
-  `> 🎫 **Đặt Mua / Hỗ Trợ:** Tạo **Ticket** tại <#${config.TICKET_CHANNEL_ID}>\n` +
-  `> 🏆 **Check Uy Tín:** Xem feedback khách hàng tại <#${config.LEGIT_CHANNEL_ID}>`;
+  `> <:21366galaxystore:1512143059243241552> **Xem Bảng Giá:** Bấm nút bên dưới hoặc dùng \`/banggia\`, \`.banggia\`\n` +
+  `> <a:pin1999:1116682907675799573> **Đặt Mua / Hỗ Trợ:** Tạo **Ticket** tại <#${config.TICKET_CHANNEL_ID}>\n` +
+  `> <a:kingscrown:1116681967505784862> **Check Uy Tín:** Xem feedback khách hàng tại <#${config.LEGIT_CHANNEL_ID}>`;
 
 function formatWelcomeMessage(template, member) {
   return String(template)
@@ -682,7 +682,9 @@ function buildWelcomePayload(member, welcome) {
   const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
   const embed = new EmbedBuilder()
     .setColor("#0099ff")
-    .setTitle(`🎉 CHÀO MỪNG ĐẾN VỚI ${member.guild.name.toUpperCase()}`)
+    .setTitle(
+      `<a:cheers:1117019549250883655> CHÀO MỪNG ĐẾN VỚI ${member.guild.name.toUpperCase()}`,
+    )
     .setDescription(
       formatWelcomeMessage(welcome?.message || DEFAULT_WELCOME_MESSAGE, member),
     )
@@ -1228,11 +1230,13 @@ client.on("interactionCreate", async (interaction) => {
         const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
         const verifyEmbed = new EmbedBuilder()
           .setColor("#00FF99")
-          .setTitle("🛡️ CỔNG XÁC MINH THÀNH VIÊN • SHARK STORE")
+          .setTitle(
+            "<a:tickmark70:1116681997201457162> CỔNG XÁC MINH THÀNH VIÊN • SHARK STORE",
+          )
           .setDescription(
-            `<a:kingscrown:1116681967505784862> Chào mừng bạn đến với **Shark Store**! 🦈\n\n` +
+            `<a:kingscrown:1116681967505784862> Chào mừng bạn đến với **Shark Store**! <a:cheers:1117019549250883655>\n\n` +
               `Nhấn nút **Xác Minh Ngay** bên dưới để mở khóa toàn bộ kênh <#${config.TICKET_CHANNEL_ID}>, bảng giá và nhận quyền thành viên.\n\n` +
-              `> ⚠️ *Xác minh nhanh để bảo vệ cộng đồng khỏi tài khoản spam/clone.*`,
+              `> <a:pin1999:1116682907675799573> *Xác minh nhanh để bảo vệ cộng đồng khỏi tài khoản spam/clone.*`,
           )
           .setImage(branding.banner)
           .setFooter({
@@ -1245,11 +1249,11 @@ client.on("interactionCreate", async (interaction) => {
           new ButtonBuilder()
             .setCustomId("verify_member_btn")
             .setLabel("Xác Minh Ngay")
-            .setEmoji("✅")
+            .setEmoji("<a:tick:1116681989337120861>")
             .setStyle(ButtonStyle.Success),
           new ButtonBuilder()
             .setLabel("Xem Website")
-            .setEmoji("🌐")
+            .setEmoji("<:shark_web:1578078787122499719>")
             .setStyle(ButtonStyle.Link)
             .setURL(config.SHOP_URL),
         );
@@ -1289,9 +1293,21 @@ client.on("interactionCreate", async (interaction) => {
               `> <a:pin1999:1116682907675799573> **Chính sách:** Giao nhanh tự động • Bảo hành 1-đổi-1 (Check Legit 24h tại <#${config.LEGIT_CHANNEL_ID}>)`,
           )
           .addFields(
-            { name: "⚡ Tốc Độ", value: "`Xử lý nhanh 24/7`", inline: true },
-            { name: "🛡️ Bảo Hành", value: "`1-đổi-1 trọn gói`", inline: true },
-            { name: "💳 Thanh Toán", value: "`VietQR tự động`", inline: true },
+            {
+              name: "<:shark_flash:1578078782453977252> Tốc Độ",
+              value: "`Xử lý nhanh 24/7`",
+              inline: true,
+            },
+            {
+              name: "<:shark_shield:1578078784987594843> Bảo Hành",
+              value: "`1-đổi-1 trọn gói`",
+              inline: true,
+            },
+            {
+              name: "<:vietqr_badge:1578078789768839288> Thanh Toán",
+              value: "`VietQR tự động`",
+              inline: true,
+            },
           )
           .setImage(branding.banner)
           .setFooter({
@@ -1388,10 +1404,12 @@ client.on("interactionCreate", async (interaction) => {
 
         const pingRole = interaction.options.getRole("ping");
 
+        const botIcon = client.user?.displayAvatarURL?.() || branding.logo;
         const announceEmbed = new EmbedBuilder()
-          .setTitle("🤖 CHÍNH THỨC RA MẮT: DỊCH VỤ TẠO & CHO THUÊ BOT DISCORD CHUYÊN NGHIỆP")
+          .setTitle(
+            "<a:botdiscord:1117016867257712681> CHÍNH THỨC RA MẮT: DỊCH VỤ TẠO & CHO THUÊ BOT DISCORD",
+          )
           .setColor("#00FF99")
-          .setThumbnail(branding.logo)
           .setDescription(
             `
 <a:kingscrown:1116681967505784862> **Chào mừng toàn thể quý khách hàng đến với Shark Store!**
@@ -1401,58 +1419,56 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
           )
           .addFields(
             {
-              name: "════════ 👑 GÓI SETUP TRỌN GÓI (VĨNH VIỄN) ════════",
+              name: "<a:kingscrown:1116681967505784862> GÓI SETUP TRỌN GÓI (VĨNH VIỄN)",
               value: "*(Mua 1 lần sở hữu bot hoàn chỉnh vĩnh viễn, kèm hỗ trợ tận tâm)*",
               inline: false,
             },
             {
-              name: "🔰 GÓI STARTER — 200.000đ",
+              name: "<:3339shinystar2:1512142205094068367> GÓI STARTER — 200.000đ",
               value:
                 "```• Cài bot trực tiếp vào server sẵn có của khách\n• Bảng giá tương tác + Ticket + VietQR cơ bản\n• Hỗ trợ setup hoàn thiện 1 lần```",
               inline: false,
             },
             {
-              name: "⭐ GÓI STANDARD — 500.000đ  [KHUYÊN DÙNG]",
+              name: "<:4439star9:1512142545419899070> GÓI STANDARD — 500.000đ  [KHUYÊN DÙNG]",
               value:
                 "```• Bao gồm tất cả tính năng gói Starter\n• + Hệ thống Legit / Review tự động đếm đơn uy tín\n• + Log lưu trữ đơn hàng & ticket an toàn\n• + Tùy chỉnh màu sắc, logo & tên shop độc quyền\n• + Hỗ trợ kỹ thuật & bảo hành 30 ngày```",
               inline: false,
             },
             {
-              name: "💎 GÓI PREMIUM — 1.000.000đ  [FULL OPTION]",
+              name: "<:70226nitrostylediamond:1407393958786502666> GÓI PREMIUM — 1.000.000đ  [FULL OPTION]",
               value:
                 "```• Bao gồm tất cả tính năng gói Standard\n• + Dashboard Web quản lý bot trực quan\n• + Thống kê doanh thu & báo cáo tự động\n• + Custom branding nhận diện thương hiệu 100%\n• + Hỗ trợ kỹ thuật & đồng hành 3 tháng```",
               inline: false,
             },
             {
-              name: "════════ 🔄 GÓI THUÊ BOT THEO THÁNG ════════",
+              name: "<:21366galaxystore:1512143059243241552> GÓI THUÊ BOT THEO THÁNG",
               value: "*(Giải pháp chạy 24/24 trên Cloud, không cần treo máy tính cá nhân)*",
               inline: false,
             },
             {
-              name: "🔰 GÓI BASIC — 99.000đ / tháng",
+              name: "<:3339shinystar2:1512142205094068367> GÓI BASIC — 99.000đ / tháng",
               value:
                 "```• Hoạt động trên 1 server\n• Bảng giá tương tác + Ticket + VietQR tự động```",
               inline: false,
             },
             {
-              name: "⭐ GÓI PRO — 199.000đ / tháng",
+              name: "<:4439star9:1512142545419899070> GÓI PRO — 199.000đ / tháng",
               value:
                 "```• Bao gồm tất cả tính năng Basic\n• + Legit tự động + Log đơn + Thống kê shop```",
               inline: false,
             },
             {
-              name: "💎 GÓI VIP — 399.000đ / tháng",
+              name: "<:70226nitrostylediamond:1407393958786502666> GÓI VIP — 399.000đ / tháng",
               value:
                 "```• Bao gồm tất cả tính năng Pro\n• + Dashboard Web quản trị\n• + Hỗ trợ kỹ thuật ưu tiên 24/7```",
               inline: false,
             },
           )
-          .setImage(
-            branding.banner,
-          )
+          .setImage(branding.banner)
           .setFooter({
             text: "Shark Store • Tự động hóa - Uy tín - Bảo hành dài hạn",
-            iconURL: branding.logo,
+            iconURL: botIcon,
           })
           .setTimestamp();
 
@@ -1460,12 +1476,12 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
           new ButtonBuilder()
             .setCustomId("buy_ticket")
             .setLabel("Đặt Làm Bot Ngay")
-            .setEmoji("🤖")
+            .setEmoji("<a:botdiscord:1117016867257712681>")
             .setStyle(ButtonStyle.Success),
           new ButtonBuilder()
             .setCustomId("support_ticket")
             .setLabel("Tư Vấn Miễn Phí")
-            .setEmoji("💬")
+            .setEmoji("<:7899shinystar1:1512142913428258867>")
             .setStyle(ButtonStyle.Secondary),
         );
 
@@ -1475,7 +1491,11 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
           content: content,
           embeds: [announceEmbed],
           components: [actionRow],
-          files: branding.collectFiles("logo", "banner"),
+          files: branding.collectFiles(
+            ...(client.user?.displayAvatarURL?.()
+              ? ["banner"]
+              : ["logo", "banner"]),
+          ),
         });
 
         return await interaction.reply({
@@ -1720,7 +1740,7 @@ Nhằm hỗ trợ các shop quản lý server, bán hàng tự động và xây 
                 normalizeChannelName(channel.name) === "chat-chung",
             );
           await welcomeChannel
-            ?.send(`🎉 Chào mừng ${interaction.user} đến với **Shark Store**! Xem **Bảng Giá** hoặc tạo **Ticket Mua Hàng** khi bạn cần hỗ trợ.`)
+            ?.send(`<a:cheers:1117019549250883655> Chào mừng ${interaction.user} đến với **Shark Store**! Xem **Bảng Giá** hoặc tạo **Ticket Mua Hàng** khi bạn cần hỗ trợ.`)
             .catch(() => {});
           return await interaction.reply({
             content: `🎉 **Xác minh thành công!**\nBạn đã nhận được role ${roleNames} và toàn bộ kênh của **Shark Store** đã được mở ra.\nChúc bạn có trải nghiệm mua sắm tuyệt vời! 🦈`,

@@ -2,7 +2,7 @@ const branding = require("./branding.js");
 const config = require("./config.js");
 
 const ORDER_FOOTER_FIELD = {
-  name: "> 📌 Đặt Hàng & Hỗ Trợ Nhanh",
+  name: "> <a:pin1999:1116682907675799573> Đặt Hàng & Hỗ Trợ Nhanh",
   value: `> Chọn nút **Tạo Đơn Mua Hàng** bên dưới hoặc vào <#${config.TICKET_CHANNEL_ID}> • Web: ${config.SHOP_URL}`,
   inline: false,
 };
@@ -18,10 +18,10 @@ module.exports = {
     title: "<:acherryblossombl:1116689608005124096> BẢNG GIÁ DỊCH VỤ • SHARK STORE",
     description:
       `<a:kingscrown:1116681967505784862> **Hệ thống cung cấp tài khoản bản quyền & dịch vụ số uy tín**\n` +
-      `> ⚡ Giao hàng & kích hoạt nhanh • 🛡️ Bảo hành **1-đổi-1** trọn thời hạn gói\n\n` +
-      `**1.** Chọn danh mục sản phẩm ở menu bên dưới để xem bảng giá chi tiết\n` +
-      `**2.** Bấm nút **Tạo Đơn Mua Hàng** ngay bên dưới hoặc tại <#${config.TICKET_CHANNEL_ID}>\n` +
-      `**3.** Kiểm tra đơn uy tín tại <#${config.LEGIT_CHANNEL_ID}> • Đặt tự động tại [sharkstore.id.vn](${config.SHOP_URL})`,
+      `> <:shark_flash:1578078782453977252> Giao hàng & kích hoạt nhanh • <:shark_shield:1578078784987594843> Bảo hành **1-đổi-1** trọn thời hạn gói\n\n` +
+      `<:4439star9:1512142545419899070> **1.** Chọn danh mục sản phẩm ở menu bên dưới để xem bảng giá chi tiết\n` +
+      `<:7899shinystar1:1512142913428258867> **2.** Bấm nút **Tạo Đơn Mua Hàng** ngay bên dưới hoặc tại <#${config.TICKET_CHANNEL_ID}>\n` +
+      `<:6336bunnycomet:1512142819140173976> **3.** Kiểm tra đơn uy tín tại <#${config.LEGIT_CHANNEL_ID}> • Đặt tự động tại [sharkstore.id.vn](${config.SHOP_URL})`,
     color: 0x0099ff,
     imageUrl: branding.banner,
     footer: {
@@ -38,7 +38,7 @@ module.exports = {
       description: "N1tr0 D1sc0rd Chính Chủ & Login.",
       emoji: "<a:4563paymentnitro:1407393939522322645>",
       embed: {
-        title: "💎 Bảng Giá N1tr0 B00st 💎",
+        title: "<:70226nitrostylediamond:1407393958786502666> Bảng Giá N1tr0 B00st <a:93436nitrowumpus:1407393965623349288>",
         color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
@@ -142,9 +142,9 @@ module.exports = {
       id: "netflix_premium",
       label: "Netflix Premium",
       description: "Xem Netflix 4K Ultra HD Riêng Tư.",
-      emoji: "<a:Netflix:1395766615055794376>",
+      emoji: "<a:8211netflixlogo:1407393941577273425>",
       embed: {
-        title: "Bảng Giá Netflix Premium",
+        title: "<a:8211netflixlogo:1407393941577273425> Bảng Giá Netflix Premium",
         color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
@@ -180,13 +180,13 @@ module.exports = {
       id: "super_grok",
       label: "Super Grok",
       description: "Mô hình AI siêu thông minh từ xAI.",
-      emoji: "⚡",
+      emoji: "<:grok_ai:1578078779891257374>",
       embed: {
-        title: "⚡ Bảng Giá Super Grok",
+        title: "<:grok_ai:1578078779891257374> Bảng Giá Super Grok",
         color: 0x0099ff,
         imageUrl: branding.banner,
         fields: [
-          item("⚡", "Super Grok 1 Tháng (Cấp Acc)", "210.000 VNĐ"),
+          item("<:grok_ai:1578078779891257374>", "Super Grok 1 Tháng (Cấp Acc)", "210.000 VNĐ"),
           ORDER_FOOTER_FIELD,
         ],
       },
@@ -261,18 +261,18 @@ module.exports = {
       id: "facebook_service",
       label: "Dịch Vụ Facebook",
       description: "Tăng Like, Follow, View, Member tương tác thật.",
-      emoji: "📘",
+      emoji: "<:facebook_shop:1578078774736584714>",
       embed: {
-        title: "📘 Bảng Giá Dịch Vụ Facebook",
+        title: "<:facebook_shop:1578078774736584714> Bảng Giá Dịch Vụ Facebook",
         color: 0x1877f2,
         imageUrl: branding.banner,
         fields: [
-          item("📘", "Tăng Like Bài Viết", "Liên Hệ"),
-          item("📘", "Tăng View Story", "Liên Hệ"),
-          item("📘", "Tăng Follow Cá Nhân", "Liên Hệ"),
-          item("📘", "Tăng Follow Fanpage", "Liên Hệ"),
-          item("📘", "Tăng Thích/Theo Dõi Fanpage", "Liên Hệ"),
-          item("📘", "Tăng Thành Viên Nhóm", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng Like Bài Viết", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng View Story", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng Follow Cá Nhân", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng Follow Fanpage", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng Thích/Theo Dõi Fanpage", "Liên Hệ"),
+          item("<:facebook_shop:1578078774736584714>", "Tăng Thành Viên Nhóm", "Liên Hệ"),
           ORDER_FOOTER_FIELD,
         ],
       },
@@ -281,17 +281,17 @@ module.exports = {
       id: "tiktok_service",
       label: "Dịch Vụ TikTok",
       description: "Tăng View, Follow, Tim, Share đẩy xu hướng.",
-      emoji: "🎵",
+      emoji: "<:tiktok_shop:1578078777123012799>",
       embed: {
-        title: "🎵 Bảng Giá Dịch Vụ TikTok",
+        title: "<:tiktok_shop:1578078777123012799> Bảng Giá Dịch Vụ TikTok",
         color: 0x00f2ea,
         imageUrl: branding.banner,
         fields: [
-          item("🎵", "Tăng Lượt Xem (View)", "Liên Hệ"),
-          item("🎵", "Tăng Follow Kênh", "Liên Hệ"),
-          item("🎵", "Tăng Tim Video", "Liên Hệ"),
-          item("🎵", "Tăng Lượt Share", "Liên Hệ"),
-          item("🎵", "Tăng Yêu Thích (Lưu Video)", "Liên Hệ"),
+          item("<:tiktok_shop:1578078777123012799>", "Tăng Lượt Xem (View)", "Liên Hệ"),
+          item("<:tiktok_shop:1578078777123012799>", "Tăng Follow Kênh", "Liên Hệ"),
+          item("<:tiktok_shop:1578078777123012799>", "Tăng Tim Video", "Liên Hệ"),
+          item("<:tiktok_shop:1578078777123012799>", "Tăng Lượt Share", "Liên Hệ"),
+          item("<:tiktok_shop:1578078777123012799>", "Tăng Yêu Thích (Lưu Video)", "Liên Hệ"),
           ORDER_FOOTER_FIELD,
         ],
       },
@@ -300,54 +300,54 @@ module.exports = {
       id: "bot_discord",
       label: "Tạo Bot Discord",
       description: "Dịch vụ thiết kế & cho thuê Bot Discord Shop tự động.",
-      emoji: "🤖",
+      emoji: "<a:botdiscord:1117016867257712681>",
       embed: {
-        title: "🤖 BẢNG GIÁ DỊCH VỤ TẠO BOT DISCORD • SHARK STORE",
+        title: "<a:botdiscord:1117016867257712681> BẢNG GIÁ DỊCH VỤ TẠO BOT DISCORD • SHARK STORE",
         color: 0x00ff99,
         imageUrl: branding.banner,
         fields: [
           {
-            name: "══════ 👑 GÓI SETUP TRỌN GÓI (VĨNH VIỄN) ══════",
+            name: "<a:kingscrown:1116681967505784862> GÓI SETUP TRỌN GÓI (VĨNH VIỄN)",
             value: "Dành cho khách hàng muốn sở hữu bot hoàn chỉnh:",
             inline: false,
           },
           {
-            name: "🔰 STARTER — 200.000đ",
+            name: "<:3339shinystar2:1512142205094068367> STARTER — 200.000đ",
             value: "```• Cài bot vào server sẵn có của khách\n• Bảng giá + Ticket + VietQR cơ bản\n• Hỗ trợ setup 1 lần```",
             inline: false,
           },
           {
-            name: "⭐ STANDARD — 500.000đ",
+            name: "<:4439star9:1512142545419899070> STANDARD — 500.000đ",
             value: "```• Tất cả quyền lợi của Starter\n• + Hệ thống Legit / Review tự động\n• + Log đơn hàng chi tiết\n• + Tuỳ chỉnh màu sắc & tên shop\n• + Hỗ trợ kỹ thuật 30 ngày```",
             inline: false,
           },
           {
-            name: "💎 PREMIUM — 1.000.000đ",
+            name: "<:70226nitrostylediamond:1407393958786502666> PREMIUM — 1.000.000đ",
             value: "```• Tất cả quyền lợi của Standard\n• + Dashboard Web quản lý bot\n• + Thống kê doanh thu tự động\n• + Custom branding nhận diện độc quyền\n• + Hỗ trợ kỹ thuật 3 tháng```",
             inline: false,
           },
           {
-            name: "══════ 🔄 GÓI THUÊ BOT THEO THÁNG ══════",
+            name: "<:21366galaxystore:1512143059243241552> GÓI THUÊ BOT THEO THÁNG",
             value: "Dành cho shop muốn bot chạy 24/24 chi phí siêu tiết kiệm:",
             inline: false,
           },
           {
-            name: "🔰 BASIC — 99.000đ / tháng",
+            name: "<:3339shinystar2:1512142205094068367> BASIC — 99.000đ / tháng",
             value: "```• Hoạt động trên 1 server\n• Bảng giá tương tác + Ticket + VietQR```",
             inline: false,
           },
           {
-            name: "⭐ PRO — 199.000đ / tháng",
+            name: "<:4439star9:1512142545419899070> PRO — 199.000đ / tháng",
             value: "```• Tất cả quyền lợi của Basic\n• + Hệ thống Legit tự động + Log + Thống kê đơn```",
             inline: false,
           },
           {
-            name: "💎 VIP — 399.000đ / tháng",
+            name: "<:70226nitrostylediamond:1407393958786502666> VIP — 399.000đ / tháng",
             value: "```• Tất cả quyền lợi của Pro\n• + Dashboard Web quản lý\n• + Hỗ trợ kỹ thuật ưu tiên 24/7```",
             inline: false,
           },
           {
-            name: "> 📌 Đặt Làm Bot Ngay",
+            name: "> <a:pin1999:1116682907675799573> Đặt Làm Bot Ngay",
             value: `> Bấm nút **Đặt Mua Ngay** bên dưới hoặc vào <#${config.TICKET_CHANNEL_ID}> • Web: ${config.SHOP_URL}`,
             inline: false,
           },
@@ -382,14 +382,14 @@ module.exports = {
           .replace(/^\+\s*(1\s*)?legit\s*/i, "")
           .trim();
         const productDisplay = productName ? `\`${productName}\`` : "`Đơn hàng Shark Store`";
-        const customerLine = author ? `> 👤 **Khách hàng:** ${author}\n` : "";
+        const customerLine = author ? `> <:1661shinystar6:1512141829758386226> **Khách hàng:** ${author}\n` : "";
         const orderLine = orderCount
-          ? `> 🏆 **Đơn hàng uy tín thứ:** **#${orderCount}**\n`
+          ? `> <a:kingscrown:1116681967505784862> **Đơn hàng uy tín thứ:** **#${orderCount}**\n`
           : "";
 
         return (
           `${customerLine}` +
-          `> 📦 **Sản phẩm:** ${productDisplay}\n` +
+          `> <:21366galaxystore:1512143059243241552> **Sản phẩm:** ${productDisplay}\n` +
           `${orderLine}\n` +
           `<:7899shinystar1:1512142913428258867> **Cảm ơn bạn đã tin tưởng và ủng hộ Shark Store!** <:1661shinystar6:1512141829758386226>`
         );
